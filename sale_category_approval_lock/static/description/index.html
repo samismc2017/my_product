@@ -1,229 +1,247 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="utf-8"/>
-    <title>Sale Product Category Lock</title>
-    <style>
-        :root{
-            --bg:#f6f7fb;
-            --card:#ffffff;
-            --text:#2b2b2b;
-            --muted:#6b7280;
-            --primary:#6d28d9;
-            --border:#e6e6e6;
-        }
-        body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--text);line-height:1.6}
-        .wrap{max-width:1100px;margin:0 auto;padding:28px 16px}
-        .card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.06);padding:26px;margin:18px 0}
-        .hero{display:flex;gap:22px;align-items:center}
-        .hero h1{font-size:34px;margin:0 0 8px;font-weight:800}
-        .hero p{margin:0;color:var(--muted);font-size:16px}
-        .badge{display:inline-block;background:#ede9fe;color:#4c1d95;border:1px solid #ddd6fe;border-radius:999px;padding:6px 12px;font-weight:700;font-size:12px;margin-top:10px}
-        .grid{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:16px}
-        .h2{font-size:22px;font-weight:800;margin:0 0 10px}
-        .lead{color:var(--muted);margin:0 0 8px}
-        .list{margin:10px 0 0 0;padding-left:18px}
-        .list li{margin:6px 0}
-        .shot{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#fff}
-        .shot img{width:100%;display:block}
-        .cap{padding:10px 12px;color:var(--muted);font-size:13px;border-top:1px solid var(--border)}
-        .tag{display:inline-block;margin-right:8px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:999px;padding:4px 10px;font-size:12px;color:#111827}
-        @media (max-width:880px){.grid{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start}}
-    
-        .steps{display:grid;grid-template-columns:1fr;gap:14px;margin-top:10px}
-        .shot.step{padding:14px;border:1px solid var(--border);border-radius:14px;background:#fff}
-        .shot.step img{width:100%;border-radius:10px;border:1px solid var(--border)}
-        .cap{margin-top:0}
+  <meta charset="utf-8"/>
+  <title>Sale Product Category Lock</title>
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --panel:#ffffff;
+      --text:#2b2b2b;
+      --muted:#6b7280;
+      --primary:#6d28d9;
+      --border:#e6e6e6;
+    }
 
-    </style>
+    /* IMPORTANT: avoid class names like .card, .badge, .container, .row (Odoo/Bootstrap conflicts) */
+    body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--text);line-height:1.6}
+    .spcl-wrap{max-width:1100px;margin:0 auto;padding:28px 16px}
+
+    .spcl-section{
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:16px;
+      box-shadow:0 6px 18px rgba(0,0,0,.06);
+      padding:26px;
+      margin:18px 0;
+    }
+
+    .spcl-banner{padding:0;overflow:hidden}
+    .spcl-banner img{width:100%;display:block}
+
+    .spcl-hero{display:flex;gap:22px;align-items:center}
+    .spcl-hero h1{font-size:34px;margin:0 0 8px;font-weight:800}
+    .spcl-hero p{margin:0;color:var(--muted);font-size:16px}
+
+    .spcl-pill{
+      display:inline-block;
+      background:#ede9fe;
+      color:#4c1d95;
+      border:1px solid #ddd6fe;
+      border-radius:999px;
+      padding:6px 12px;
+      font-weight:700;
+      font-size:12px;
+      margin-top:10px
+    }
+
+    .spcl-tags{margin-top:12px}
+    .spcl-tag{
+      display:inline-block;
+      margin-right:8px;
+      background:#f3f4f6;
+      border:1px solid #e5e7eb;
+      border-radius:999px;
+      padding:4px 10px;
+      font-size:12px;
+      color:#111827
+    }
+
+    .spcl-title{font-size:22px;font-weight:800;margin:0 0 10px}
+    .spcl-lead{color:var(--muted);margin:0 0 8px}
+    .spcl-list{margin:10px 0 0 0;padding-left:18px}
+    .spcl-list li{margin:6px 0}
+
+    /* Use FLEX not GRID to avoid store CSS surprises */
+    .spcl-two{
+      display:flex;
+      gap:16px;
+      align-items:stretch;
+      flex-wrap:wrap;
+    }
+    .spcl-col{
+      flex:1 1 420px;  /* responsive two columns, never tiny */
+      min-width:320px;
+    }
+
+    /* Screenshot layout */
+    .spcl-steps{display:flex;flex-direction:column;gap:14px;margin-top:10px}
+
+    .spcl-step{
+      border:1px solid var(--border);
+      border-radius:14px;
+      background:#fff;
+      padding:14px;
+    }
+    .spcl-stephead{
+      font-size:14px;
+      font-weight:800;
+      color:#111827;
+      margin-bottom:10px;
+    }
+
+    /* Fix zoom: keep responsive but limit height and preserve aspect ratio */
+    .spcl-step img{
+      width:100%;
+      height:auto;
+      max-height:720px;         /* prevents huge zoom on store */
+      object-fit:contain;       /* no crop */
+      display:block;
+      border-radius:10px;
+      border:1px solid var(--border);
+      background:#fff;
+    }
+
+    .spcl-note{margin-top:12px;color:var(--muted);font-size:13px}
+
+    @media (max-width:880px){
+      .spcl-hero{flex-direction:column;align-items:flex-start}
+      .spcl-col{min-width:100%}
+    }
+  </style>
 </head>
+
 <body>
-<div class="wrap">
+  <main class="spcl-wrap">
 
     <!-- Banner -->
-    <div class="card" style="padding:0;overflow:hidden">
-        <img src="banner.png" alt="Sale Product Category Lock - Odoo 17/18" style="width:100%;display:block"/>
-    </div>
+    <section class="spcl-section spcl-banner">
+      <img src="banner.png" alt="Sale Product Category Lock - Odoo 17/18"/>
+    </section>
 
     <!-- Hero -->
-    <div class="card hero">
-        <div style="flex:1">
-            <h1>Sale Product Category Lock</h1>
-            <p>Restrict sales by product category and manage approval requests directly from the quotation.</p>
-            <div class="badge">Odoo 17 / 18 Compatible • Single Company</div>
-            <div style="margin-top:12px">
-                <span class="tag">Request Approval</span>
-                <span class="tag">Approve / Reject</span>
-                <span class="tag">Category-Based Control</span>
-            </div>
+    <section class="spcl-section spcl-hero">
+      <div>
+        <h1>Sale Product Category Lock</h1>
+        <p>Restrict sales by product category and manage approval requests directly from the quotation.</p>
+        <div class="spcl-pill">Odoo 18 Compatible • Single Company</div>
+
+        <div class="spcl-tags">
+          <span class="spcl-tag">Request Approval</span>
+          <span class="spcl-tag">Approve / Reject</span>
+          <span class="spcl-tag">Category-Based Control</span>
         </div>
-    </div>
+      </div>
+    </section>
 
     <!-- Problem / Solution -->
-    <div class="grid">
-        <div class="card">
-            <div class="h2">Why this module?</div>
-            <p class="lead">In many companies, certain product categories must not be sold without management approval.</p>
-            <ul class="list">
-                <li>Prevent unauthorized sales of restricted items</li>
-                <li>Reduce pricing/policy violations</li>
-                <li>Keep a clear approval trail inside the quotation chatter</li>
-            </ul>
-        </div>
-        <div class="card">
-            <div class="h2">What it does</div>
-            <p class="lead">Add an approval workflow to Sales Orders when products belong to restricted categories.</p>
-            <ul class="list">
-                <li>Mark Product Categories as “Require Sales Manager Approval”</li>
-                <li>Normal users click <b>Request Approval</b> from the quotation</li>
-                <li>Sales Manager can <b>Approve</b> or <b>Reject</b> (with reason)</li>
-                <li>Confirmation is blocked until approval is granted</li>
-            </ul>
-        </div>
-    </div>
+    <section class="spcl-two">
+      <section class="spcl-section spcl-col">
+        <div class="spcl-title">Why this module?</div>
+        <p class="spcl-lead">In many companies, certain product categories must not be sold without management approval.</p>
+        <ul class="spcl-list">
+          <li>Prevent unauthorized sales of restricted items</li>
+          <li>Reduce pricing/policy violations</li>
+          <li>Keep a clear approval trail inside the quotation chatter</li>
+        </ul>
+      </section>
+
+      <section class="spcl-section spcl-col">
+        <div class="spcl-title">What it does</div>
+        <p class="spcl-lead">Add an approval workflow to Sales Orders when products belong to restricted categories.</p>
+        <ul class="spcl-list">
+          <li>Mark Product Categories as “Require Sales Manager Approval”</li>
+          <li>Normal users click <b>Request Approval</b> from the quotation</li>
+          <li>Sales Manager can <b>Approve</b> or <b>Reject</b> (with reason)</li>
+          <li>Confirmation is blocked until approval is granted</li>
+        </ul>
+      </section>
+    </section>
 
     <!-- How it works -->
-    <div class="card">
-        <div class="h2">How it works</div>
-        <ul class="list">
-            <li><b>Step 1:</b> Enable approval on the required Product Category</li>
-            <li><b>Step 2:</b> Add a product from that category to a quotation</li>
-            <li><b>Step 3:</b> Click <b>Request Approval</b> (activity is sent to Sales Managers)</li>
-            <li><b>Step 4:</b> Sales Manager <b>Approves</b> or <b>Rejects</b></li>
-            <li><b>Step 5:</b> After approval, the quotation can be confirmed</li>
-        </ul>
-    </div>
+    <section class="spcl-section">
+      <div class="spcl-title">How it works</div>
+      <ul class="spcl-list">
+        <li><b>Step 1:</b> Enable approval on the required Product Category</li>
+        <li><b>Step 2:</b> Add a product from that category to a quotation</li>
+        <li><b>Step 3:</b> Click <b>Request Approval</b> (activity is sent to Sales Managers)</li>
+        <li><b>Step 4:</b> Sales Manager <b>Approves</b> or <b>Rejects</b></li>
+        <li><b>Step 5:</b> After approval, the quotation can be confirmed</li>
+      </ul>
+    </section>
 
     <!-- Configuration -->
-    <div class="card">
-        <div class="h2">Configuration</div>
-        <p class="lead">Go to <b>Sales → Products → Product Categories</b> and enable:</p>
-        <ul class="list">
-            <li><b>Require Sales Manager Approval</b></li>
-        </ul>
-    </div>
+    <section class="spcl-section">
+      <div class="spcl-title">Configuration</div>
+      <p class="spcl-lead">Go to <b>Sales → Products → Product Categories</b> and enable:</p>
+      <ul class="spcl-list">
+        <li><b>Require Sales Manager Approval</b></li>
+      </ul>
+    </section>
 
-    <!-- Screenshots -->
-    <div class="card">
-        <div class="h2">Procedure Screenshots</div>
-        <p class="lead">
-            Below is the complete step-by-step procedure of the module, shown with screenshots in sequence.
-        </p>
+    <!-- Procedure Screenshots -->
+    <section class="spcl-section">
+      <div class="spcl-title">Procedure Screenshots</div>
+      <p class="spcl-lead">Below is the complete step-by-step procedure of the module, shown with screenshots in sequence.</p>
 
-        <div class="steps">
-            <div class="shot step">
-                <div class="cap"><b>Step 1:</b></div>
-                <img src="1.png" alt="Step 1"/>
-            </div>
-            <div class="shot step">
-                <div class="cap"><b>Step 2:</b></div>
-                <img src="2.png" alt="Step 2"/>
-            </div>
-            <div class="shot step">
-                <div class="cap"><b>Step 3:</b></div>
-                <img src="3.png" alt="Step 3"/>
-            </div>
-            <div class="shot step">
-                <div class="cap"><b>Step 4:</b></div>
-                <img src="4.png" alt="Step 4"/>
-            </div>
-            <div class="shot step">
-                <div class="cap"><b>Step 5:</b></div>
-                <img src="5.png" alt="Step 5"/>
-            </div>
-            <div class="shot step">
-                <div class="cap"><b>Step 6:</b></div>
-                <img src="6.png" alt="Step 6"/>
-            </div>
-            <div class="shot step">
-                <div class="cap"><b>Step 7:</b></div>
-                <img src="7.png" alt="Step 7"/>
-            </div>
-            <div class="shot step">
-                <div class="cap"><b>Step 8:</b></div>
-                <img src="8.png" alt="Step 8"/>
-            </div>
-            <div class="shot step">
-                <div class="cap"><b>Step 9:</b></div>
-                <img src="9.png" alt="Step 9"/>
-            </div>
-            <div class="shot step">
-                <div class="cap"><b>Step 10:</b></div>
-                <img src="10.png" alt="Step 10"/>
-            </div>
-            <div class="shot step">
-                <div class="cap"><b>Step 11:</b></div>
-                <img src="11.png" alt="Step 11"/>
-            </div>
-            <div class="shot step">
-                <div class="cap"><b>Step 12:</b></div>
-                <img src="12.png" alt="Step 12"/>
-            </div>
-            <div class="shot step">
-                <div class="cap"><b>Step 13:</b></div>
-                <img src="13.png" alt="Step 13"/>
-            </div>
-            <div class="shot step">
-                <div class="cap"><b>Step 14:</b></div>
-                <img src="14.png" alt="Step 14"/>
-            </div>
-            <div class="shot step">
-                <div class="cap"><b>Step 15:</b></div>
-                <img src="15.png" alt="Step 15"/>
-            </div>
-            <div class="shot step">
-                <div class="cap"><b>Step 16:</b></div>
-                <img src="16.png" alt="Step 16"/>
-            </div>
-            <div class="shot step">
-                <div class="cap"><b>Step 17:</b></div>
-                <img src="17.png" alt="Step 17"/>
-            </div>
-            <div class="shot step">
-                <div class="cap"><b>Step 18:</b></div>
-                <img src="18.png" alt="Step 18"/>
-            </div>
-            <div class="shot step">
-                <div class="cap"><b>Step 19:</b></div>
-                <img src="19.png" alt="Step 19"/>
-            </div>
-        </div>
+      <section class="spcl-steps">
 
-        <p class="small" style="margin-top:12px">
-            Tip: You can replace any screenshot by keeping the same file name inside <b>static/description/</b>.
-        </p>
-    </div>
+        <section class="spcl-step"><div class="spcl-stephead">Step 1</div><img src="1.png" alt="Step 1"></section>
+        <section class="spcl-step"><div class="spcl-stephead">Step 2</div><img src="2.png" alt="Step 2"></section>
+        <section class="spcl-step"><div class="spcl-stephead">Step 3</div><img src="3.png" alt="Step 3"></section>
+        <section class="spcl-step"><div class="spcl-stephead">Step 4</div><img src="4.png" alt="Step 4"></section>
+        <section class="spcl-step"><div class="spcl-stephead">Step 5</div><img src="5.png" alt="Step 5"></section>
+        <section class="spcl-step"><div class="spcl-stephead">Step 6</div><img src="6.png" alt="Step 6"></section>
+        <section class="spcl-step"><div class="spcl-stephead">Step 7</div><img src="7.png" alt="Step 7"></section>
+        <section class="spcl-step"><div class="spcl-stephead">Step 8</div><img src="8.png" alt="Step 8"></section>
+        <section class="spcl-step"><div class="spcl-stephead">Step 9</div><img src="9.png" alt="Step 9"></section>
+        <section class="spcl-step"><div class="spcl-stephead">Step 10</div><img src="10.png" alt="Step 10"></section>
+        <section class="spcl-step"><div class="spcl-stephead">Step 11</div><img src="11.png" alt="Step 11"></section>
+        <section class="spcl-step"><div class="spcl-stephead">Step 12</div><img src="12.png" alt="Step 12"></section>
+        <section class="spcl-step"><div class="spcl-stephead">Step 13</div><img src="13.png" alt="Step 13"></section>
+        <section class="spcl-step"><div class="spcl-stephead">Step 14</div><img src="14.png" alt="Step 14"></section>
+        <section class="spcl-step"><div class="spcl-stephead">Step 15</div><img src="15.png" alt="Step 15"></section>
+        <section class="spcl-step"><div class="spcl-stephead">Step 16</div><img src="16.png" alt="Step 16"></section>
+        <section class="spcl-step"><div class="spcl-stephead">Step 17</div><img src="17.png" alt="Step 17"></section>
+        <section class="spcl-step"><div class="spcl-stephead">Step 18</div><img src="18.png" alt="Step 18"></section>
+        <section class="spcl-step"><div class="spcl-stephead">Step 19</div><img src="19.png" alt="Step 19"></section>
+
+      </section>
+
+      <p class="spcl-note">
+        Tip: You can replace any screenshot by keeping the same file name inside <b>static/description/</b>.
+      </p>
+    </section>
 
     <!-- Compatibility -->
-    <div class="card">
-        <div class="h2">Compatibility</div>
-        <ul class="list">
-            <li>Odoo 17 Community / Enterprise</li>
-            <li>Odoo 18 Community / Enterprise</li>
-            <li>Single Company</li>
-        </ul>
-    </div>
+    <section class="spcl-section">
+      <div class="spcl-title">Compatibility</div>
+      <ul class="spcl-list">
+        <li>Odoo 18 Community / Enterprise</li>
+        <li>Single Company</li>
+      </ul>
+    </section>
 
     <!-- Installation -->
-    <div class="card">
-        <div class="h2">Installation</div>
-        <ul class="list">
-            <li>Copy the module to your addons directory</li>
-            <li>Update Apps List</li>
-            <li>Install <b>Sale Product Category Lock</b></li>
-        </ul>
-    </div>
+    <section class="spcl-section">
+      <div class="spcl-title">Installation</div>
+      <ul class="spcl-list">
+        <li>Copy the module to your addons directory</li>
+        <li>Update Apps List</li>
+        <li>Install <b>Sale Product Category Lock</b></li>
+      </ul>
+    </section>
 
     <!-- Support -->
-    <div class="card">
-        <div class="h2">Support</div>
-        <p class="lead">For support and customization, please contact the author.</p>
-        <ul class="list">
-            <li><b>License:</b> OPL-1</li>
-            <li><b>Price:</b> $5 (one-time)</li>
-        </ul>
-    </div>
+    <section class="spcl-section">
+      <div class="spcl-title">Support</div>
+      <p class="spcl-lead">For support and customization, please contact the author.</p>
+      <ul class="spcl-list">
+        <li><b>License:</b> OPL-1</li>
+        <li><b>Price:</b> $5 (one-time)</li>
+      </ul>
+    </section>
 
-</div>
+  </main>
 </body>
 </html>
