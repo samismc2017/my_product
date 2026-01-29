@@ -1,0 +1,99 @@
+<odoo>
+    <!-- Sale Order: Approval buttons & status -->
+    <record id="view_sale_order_form_inherit_category_lock" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.category.lock</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Add buttons in header -->
+            <xpath expr="//header" position="inside">
+                <button name="action_request_approval"
+                        string="Request Approval"
+                        type="object"
+                        class="btn-primary"
+                        invisible="not approval_required or approval_state == 'approved'"
+                        help="Request Sales Manager approval for this quotation."/>
+
+                <button name="action_approve"
+                        string="Approve"
+                        type="object"
+                        class="btn-primary"
+                        groups="sales_team.group_sale_manager,base.group_system"
+                        invisible="approval_state != 'to_approve'"
+                        help="Approve this quotation so it can be confirmed."/>
+
+                <button name="action_open_reject_wizard"
+                        string="Reject"
+                        type="object"
+                        class="btn-secondary"
+                        groups="sales_team.group_sale_manager,base.group_system"
+                        invisible="approval_state != 'to_approve'"
+                        help="Reject this quotation with a reason."/>
+            </xpath>
+
+            <!-- Show approval status near existing fields -->
+            <xpath expr="//sheet//group[1]" position="inside">
+                <field name="approval_required" invisible="1"/>
+                <field name="approval_state" readonly="1" invisible="not approval_required"/>
+                <field name="approval_requested_by" readonly="1" invisible="approval_state != 'to_approve'"/>
+                <field name="approval_requested_on" readonly="1" invisible="approval_state != 'to_approve'"/>
+                <field name="approval_rejected_reason" readonly="1" invisible="approval_state != 'rejected'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ✅ NEW: Show Approval status in Quotations list (tree) -->
+    <record id="view_quotation_tree_inherit_approval_state" model="ir.ui.view">
+        <field name="name">sale.order.quotation.tree.inherit.approval.state</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <!-- Put badge after the existing Status field -->
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="approval_state"
+                       string="Approval"
+                       widget="badge"
+                       invisible="not approval_required"
+                       decoration-info="approval_state == 'to_approve'"
+                       decoration-success="approval_state == 'approved'"
+                       decoration-danger="approval_state == 'rejected'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ✅ NEW: (Recommended) Show Approval status in Sales Orders list (tree) -->
+    <record id="view_order_tree_inherit_approval_state" model="ir.ui.view">
+        <field name="name">sale.order.tree.inherit.approval.state</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="approval_state"
+                       string="Approval"
+                       widget="badge"
+                       invisible="not approval_required"
+                       decoration-info="approval_state == 'to_approve'"
+                       decoration-success="approval_state == 'approved'"
+                       decoration-danger="approval_state == 'rejected'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Reject Wizard -->
+    <record id="view_sale_order_reject_wizard_form" model="ir.ui.view">
+        <field name="name">sale.order.reject.wizard.form</field>
+        <field name="model">sale.order.reject.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reject Approval">
+                <group>
+                    <field name="order_id" invisible="1"/>
+                    <field name="reason" placeholder="Enter the rejection reason..."/>
+                </group>
+                <footer>
+                    <button name="action_reject" type="object" string="Reject" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

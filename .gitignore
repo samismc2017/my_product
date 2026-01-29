@@ -1,0 +1,10 @@
+*.pyc
+__pycache__/
+*.log
+.env
+venv/
+.odoo/
+.idea/
+.vscode/
+.DS_Store
+
