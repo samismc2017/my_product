@@ -10,7 +10,7 @@ This module adds category-based approval control to Odoo Sales.
 - Sales Managers can approve or reject (with reason)
 - Confirmation is blocked until approved
 """,
-    "author": "Sami Khan",
+    "author": "NerithonX Technologies (Pvt.) Ltd",
     "license": "OPL-1",
     "price": 5.0,
     "currency": "USD",
